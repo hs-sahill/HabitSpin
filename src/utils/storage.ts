@@ -1,6 +1,7 @@
-import type { ColumnCount, Hobby, SideQuestState } from '../types/sidequest';
+import type { ColumnCount, Hobby, HabitSpinState } from '../types/habitspin';
 
-const STORAGE_KEY = 'sidequest_data_v1';
+const STORAGE_KEY = 'habitspin_data_v1';
+const LEGACY_STORAGE_KEY = 'sidequest_data_v1';
 export const CURRENT_VERSION = 1;
 
 export function generateId(): string {
@@ -120,7 +121,7 @@ export function createStarterHobbies(): Hobby[] {
   }));
 }
 
-export function getDefaultState(): SideQuestState {
+export function getDefaultState(): HabitSpinState {
   const prefersReduced =
     typeof window !== 'undefined' &&
     window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -143,15 +144,15 @@ function normalizeColumnCount(val: unknown): ColumnCount {
   return 1;
 }
 
-export function loadState(): SideQuestState {
+export function loadState(): HabitSpinState {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(LEGACY_STORAGE_KEY);
     if (!raw) {
       const initial = getDefaultState();
       saveState(initial);
       return initial;
     }
-    const parsed = JSON.parse(raw) as Partial<SideQuestState>;
+    const parsed = JSON.parse(raw) as Partial<HabitSpinState>;
     const defaults = getDefaultState();
     const rawSettings = (parsed.settings && typeof parsed.settings === 'object'
       ? parsed.settings
@@ -192,10 +193,10 @@ export function loadState(): SideQuestState {
   }
 }
 
-export function saveState(state: SideQuestState): void {
+export function saveState(state: HabitSpinState): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch (err) {
-    console.error('Failed to persist SideQuest state:', err);
+    console.error('Failed to persist HabitSpin state:', err);
   }
 }

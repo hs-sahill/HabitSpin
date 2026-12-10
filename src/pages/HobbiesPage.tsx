@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Check, Edit3, Lock, Plus, Sparkles, Trash2, Unlock, X } from 'lucide-react';
-import { useSideQuest } from '../context/SideQuestContext';
+import { useHabitSpin } from '../context/HabitSpinContext';
 import { daysUntilDate, formatReadableDate, isHobbyLocked } from '../utils/storage';
 
 export function HobbiesPage() {
@@ -13,7 +13,7 @@ export function HobbiesPage() {
     deleteHobby,
     unlockHobby,
     loadStarterHobbies,
-  } = useSideQuest();
+  } = useHabitSpin();
 
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');

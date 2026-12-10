@@ -1,6 +1,6 @@
 import { ListChecks, Settings, Sparkles } from 'lucide-react';
-import { useSideQuest } from '../../context/SideQuestContext';
-import type { NavTab } from '../../types/sidequest';
+import { useHabitSpin } from '../../context/HabitSpinContext';
+import type { NavTab } from '../../types/habitspin';
 
 const NAV_ITEMS: { id: NavTab; label: string; shortLabel: string; icon: typeof Sparkles }[] = [
   { id: 'spin', label: 'Spin', shortLabel: 'Spin', icon: Sparkles },
@@ -9,7 +9,7 @@ const NAV_ITEMS: { id: NavTab; label: string; shortLabel: string; icon: typeof S
 ];
 
 export function Navbar() {
-  const { activeTab, setActiveTab, enabledHobbies } = useSideQuest();
+  const { activeTab, setActiveTab, enabledHobbies } = useHabitSpin();
 
   return (
     <>

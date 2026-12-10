@@ -5,12 +5,13 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 const base = `${(process.env.GITHUB_PAGES_BASE || '/').replace(/\/+$/, '')}/`
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   base,
   plugins: [
     react(),
     tailwindcss(),
     VitePWA({
+      disable: mode === 'desktop',
       registerType: 'autoUpdate',
       includeManifestIcons: false,
       workbox: {
@@ -18,8 +19,8 @@ export default defineConfig({
       },
       manifest: {
         id: base,
-        name: 'SideQuest',
-        short_name: 'SideQuest',
+        name: 'HabitSpin',
+        short_name: 'HabitSpin',
         description: 'Too many interests. One adventure at a time.',
         theme_color: '#09090b',
         background_color: '#09090b',
@@ -34,4 +35,4 @@ export default defineConfig({
       },
     }),
   ],
-})
+}))

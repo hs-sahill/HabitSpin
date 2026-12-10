@@ -1,0 +1,37 @@
+{
+  "name": "habitspin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Too many interests. One adventure at a time.",
+  "main": "main.cjs",
+  "scripts": {
+    "package:windows": "electron-builder --win nsis --x64 --publish never"
+  },
+  "build": {
+    "appId": "io.github.hs-sahill.habitspin",
+    "productName": "HabitSpin",
+    "directories": {
+      "output": "../release"
+    },
+    "files": [
+      "main.cjs",
+      "dist/**"
+    ],
+    "npmRebuild": false,
+    "artifactName": "HabitSpin.exe",
+    "win": {
+      "icon": "dist/icon-512.png",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "shortcutName": "HabitSpin",
+      "uninstallDisplayName": "HabitSpin",
+      "createDesktopShortcut": false,
+      "createStartMenuShortcut": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  }
+}

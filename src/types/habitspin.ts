@@ -23,7 +23,7 @@ export interface Settings {
   reducedMotion: boolean;
 }
 
-export interface SideQuestState {
+export interface HabitSpinState {
   version: number;
   hobbies: Hobby[];
   settings: Settings;

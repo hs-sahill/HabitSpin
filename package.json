@@ -1,11 +1,12 @@
 {
-  "name": "hobby",
+  "name": "habitspin",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:windows": "tsc -b && vite build --mode desktop --outDir desktop/dist && npm --prefix desktop run package:windows",
     "lint": "oxlint",
     "preview": "vite preview"
   },

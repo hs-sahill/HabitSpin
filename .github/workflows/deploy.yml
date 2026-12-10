@@ -1,4 +1,4 @@
-name: Deploy SideQuest to GitHub Pages
+name: Deploy HabitSpin to GitHub Pages
 
 on:
   push:

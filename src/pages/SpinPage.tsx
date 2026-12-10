@@ -2,8 +2,8 @@ import { useState } from 'react';
 import confetti from 'canvas-confetti';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Calendar, Columns3, Lock, Sparkles, X } from 'lucide-react';
-import { useSideQuest } from '../context/SideQuestContext';
-import type { ColumnCount, Hobby } from '../types/sidequest';
+import { useHabitSpin } from '../context/HabitSpinContext';
+import type { ColumnCount, Hobby } from '../types/habitspin';
 import { soundEngine } from '../utils/sound';
 import { triggerHaptic } from '../utils/haptics';
 import {
@@ -23,7 +23,7 @@ export function SpinPage() {
     lockHobbies,
     updateSettings,
     setActiveTab,
-  } = useSideQuest();
+  } = useHabitSpin();
 
   const [selectedHobbies, setSelectedHobbies] = useState<Hobby[] | null>(null);
   const [selectedDays, setSelectedDays] = useState<number>(7);

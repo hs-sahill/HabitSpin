@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import type { Hobby, NavTab, Settings, SideQuestState } from '../types/sidequest';
+import type { Hobby, NavTab, Settings, HabitSpinState } from '../types/habitspin';
 import {
   addDaysToDateString,
   createStarterHobbies,
@@ -10,8 +10,8 @@ import {
   saveState,
 } from '../utils/storage';
 
-interface SideQuestContextValue {
-  state: SideQuestState;
+interface HabitSpinContextValue {
+  state: HabitSpinState;
   activeTab: NavTab;
   setActiveTab: (tab: NavTab) => void;
   enabledHobbies: Hobby[];
@@ -26,10 +26,10 @@ interface SideQuestContextValue {
   updateSettings: (partial: Partial<Settings>) => void;
 }
 
-const SideQuestContext = createContext<SideQuestContextValue | null>(null);
+const HabitSpinContext = createContext<HabitSpinContextValue | null>(null);
 
-export function SideQuestProvider({ children }: { children: React.ReactNode }) {
-  const [state, setState] = useState<SideQuestState>(() => loadState());
+export function HabitSpinProvider({ children }: { children: React.ReactNode }) {
+  const [state, setState] = useState<HabitSpinState>(() => loadState());
   const [activeTab, setActiveTab] = useState<NavTab>('spin');
 
   useEffect(() => {
@@ -186,7 +186,7 @@ export function SideQuestProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <SideQuestContext.Provider
+    <HabitSpinContext.Provider
       value={{
         state,
         activeTab,
@@ -204,14 +204,14 @@ export function SideQuestProvider({ children }: { children: React.ReactNode }) {
       }}
     >
       {children}
-    </SideQuestContext.Provider>
+    </HabitSpinContext.Provider>
   );
 }
 
-export function useSideQuest() {
-  const ctx = useContext(SideQuestContext);
+export function useHabitSpin() {
+  const ctx = useContext(HabitSpinContext);
   if (!ctx) {
-    throw new Error('useSideQuest must be used inside SideQuestProvider');
+    throw new Error('useHabitSpin must be used inside HabitSpinProvider');
   }
   return ctx;
 }

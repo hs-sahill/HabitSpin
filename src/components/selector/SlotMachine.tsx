@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { Lock } from 'lucide-react';
-import type { ColumnCount, Hobby } from '../../types/sidequest';
+import type { ColumnCount, Hobby } from '../../types/habitspin';
 import { soundEngine } from '../../utils/sound';
 import { triggerHaptic } from '../../utils/haptics';
 import { pickDistinctRandomItems } from '../../utils/storage';
@@ -340,7 +340,7 @@ export function SlotMachine({
                   <Lock className="w-5 h-5 text-[var(--gold)]" />
                 </div>
                 <p className="text-sm sm:text-base font-medium text-white max-w-sm">
-                  {lockedReason || 'Selector is currently unavailable.'}
+                  {lockedReason || 'Add or enable more hobbies to spin.'}
                 </p>
                 {onNavigateHobbies && (
                   <button
@@ -356,18 +356,12 @@ export function SlotMachine({
           </div>
 
           {/* Bottom Cabinet Status */}
-          <div className="mt-4 flex items-center justify-between px-2 text-xs text-[var(--text-muted)]">
-            <span>
-              {isSpinning
-                ? 'Spinning (5s)...'
-                : disabled
-                ? 'Unavailable'
-                : 'Pull the lever down to spin'}
-            </span>
-            <span className="font-mono-num">
-              {columnCount > 1 ? 'Distinct outcomes' : `Equal odds • 1/${Math.max(1, hobbies.length)}`}
-            </span>
-          </div>
+          {!disabled && (
+            <div className="mt-4 flex items-center justify-between px-2 text-xs text-[var(--text-muted)]">
+              <span>{isSpinning ? 'Spinning (5s)...' : 'Pull the lever down to spin'}</span>
+              {columnCount > 1 && <span className="font-mono-num">Distinct outcomes</span>}
+            </div>
+          )}
         </div>
 
         {/* Physical Pullable Lever (visible on all screen sizes) */}

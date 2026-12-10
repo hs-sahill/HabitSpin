@@ -1,6 +1,6 @@
-# SideQuest — Anime Style Guide & Toggle Reference
+# HabitSpin — Anime Style Guide & Toggle Reference
 
-This document records all **Shonen Anime** visual, 3D, and audio customizations (mixing **Dragon Ball Z**, **Demon Slayer**, and **Jujutsu Kaisen**) applied to **SideQuest**, so the theme can be cleanly removed or re-added anytime.
+This document records all **Shonen Anime** visual, 3D, and audio customizations (mixing **Dragon Ball Z**, **Demon Slayer**, and **Jujutsu Kaisen**) applied to **HabitSpin**, so the theme can be cleanly removed or re-added anytime.
 
 ---
 
@@ -22,7 +22,7 @@ This document records all **Shonen Anime** visual, 3D, and audio customizations 
 ## 2. UI Components & Pages
 - **[src/components/layout/Navbar.tsx](./src/components/layout/Navbar.tsx)**
   - Top multi-color energy gradient bar (`--slayer-emerald` → `--gold` → `--cursed`).
-  - `SIDEQUEST` wordmark with katakana subtitle (`サイドクエスト`) and `Zap` emblem.
+  - `HABITSPIN` wordmark with katakana subtitle (`ハビットスピン`) and `Zap` emblem.
   - `.font-anime-hud` navigation pills.
 - **[src/components/selector/SlotMachine.tsx](./src/components/selector/SlotMachine.tsx)**
   - Top `.ichimatsu-strip` trim and `Arc Selector` / `覚醒` marquee.

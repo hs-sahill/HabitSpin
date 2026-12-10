@@ -1,10 +1,10 @@
 import { Moon, Smartphone, Sparkles, Sun, Volume2, VolumeX } from 'lucide-react';
-import { useSideQuest } from '../context/SideQuestContext';
+import { useHabitSpin } from '../context/HabitSpinContext';
 import { soundEngine } from '../utils/sound';
 import { isHapticsSupported } from '../utils/haptics';
 
 export function SettingsPage() {
-  const { state, updateSettings } = useSideQuest();
+  const { state, updateSettings } = useHabitSpin();
   const { settings } = state;
 
   return (

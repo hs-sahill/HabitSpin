@@ -1,12 +1,12 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { SideQuestProvider, useSideQuest } from './context/SideQuestContext';
+import { HabitSpinProvider, useHabitSpin } from './context/HabitSpinContext';
 import { Navbar } from './components/layout/Navbar';
 import { SpinPage } from './pages/SpinPage';
 import { HobbiesPage } from './pages/HobbiesPage';
 import { SettingsPage } from './pages/SettingsPage';
 
 function MainContent() {
-  const { activeTab, state } = useSideQuest();
+  const { activeTab, state } = useHabitSpin();
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -32,9 +32,9 @@ function MainContent() {
 
 export function App() {
   return (
-    <SideQuestProvider>
+    <HabitSpinProvider>
       <MainContent />
-    </SideQuestProvider>
+    </HabitSpinProvider>
   );
 }
 
