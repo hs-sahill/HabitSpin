@@ -2,7 +2,7 @@
 
 > Too many interests. One adventure at a time.
 
-[Open SideQuest](https://hs-sahill.github.io/SideQuest/)
+[Open SideQuest](https://hs-sahill.github.io/HabitSpin/)
 
 SideQuest helps you choose what to focus on next. Pull the lever to pick one, two, or three distinct hobbies in a five-second spin. Lock your picks for 7, 14, or 21 days and their spin odds drop to 0% until the lock expires.
 
@@ -40,7 +40,3 @@ Open the preview URL, let the service worker finish installing, then go offline 
 3. Push to `main` or run **Deploy SideQuest to GitHub Pages** from the **Actions** tab. The workflow runs `npm ci` and `npm run build`, then publishes `dist/`.
 
 Find the deployment URL in **Settings** → **Pages**. A project site typically uses `https://<username>.github.io/<repo>/`. The workflow sets `GITHUB_PAGES_BASE` to the path reported by Pages. Local builds default to `/`.
-
-## License
-
-[MIT](LICENSE)
